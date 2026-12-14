@@ -678,3 +678,70 @@ footer.wrap {
     font-size: 14px;
   }
 }
+
+/* Shared state at the top, earlier delivery at #desk. */
+.jump { color: var(--forest); border-bottom: 1px solid currentColor; font-size: 14px; white-space: nowrap; }
+.netbox { overflow: hidden; border-radius: 20px; background: linear-gradient(112deg,#073f35,#145743); color: white; }
+.netbanner, .agents, .networkstate, .netlog, .policy, .historylog { display: flex; align-items: center; gap: 16px; }
+.netbanner, .netlog { justify-content: space-between; }
+.netbanner { padding: 23px 30px; }
+.netbanner h2 { font: normal 31px Georgia, serif; letter-spacing: -.9px; margin-top: 4px; }
+.netbanner small, .netbanner span { font-size: 13px; color: #d6eadf; }
+.netbanner > div + div { text-align: right; }
+.netbanner strong { display: block; font: 39px Georgia,serif; color: var(--mint); }
+.agents { padding: 0 23px; gap: 26px; align-items: stretch; }
+.agent { min-width: 0; flex: 1; position: relative; padding: 21px; background: #fff; color: #182e28; border-radius: 13px; display: flex; flex-direction: column; }
+.agent + .agent::before { content: ''; height: 2px; width: 26px; position: absolute; right:100%; top: 50%; background: var(--mint); }
+.business { display:flex; gap: 10px; align-items: center; font-size: 18px; font-weight: 600; margin-bottom: 3px; }
+.business svg { color:var(--forest); }
+.agent span, .netlog, .historylog, .policy p { color: var(--muted); font-size: 13px; }
+.agent strong { font: normal 36px Georgia,serif; letter-spacing: -1px; color:var(--forest); margin:18px 0 3px; }
+.agent strong.loss { color: #953b1b; }
+.agent span:last-of-type { padding-bottom: 18px; }
+.vote { margin-top: auto; display:flex; gap:9px; align-items:center; min-height:39px; color:var(--forest); font-size:14px; font-weight:600; }
+.vote button, .policy button { min-height: 40px; background: var(--forest); border-radius: 8px; color:#fff; padding: 8px 18px; font-size:14px; }
+.vote button + button { background: #f4f6f4; color:#683729; }
+.vote button:hover, .policy button:hover { filter: brightness(1.18); text-decoration: underline; }
+.networkstate { padding:20px 28px; font-size:14px; }
+.networkstate b { color: var(--mint); flex-shrink:0; }
+.networkstate p { color:#deece5; }
+.policy { margin-top:16px; padding: 21px 25px; gap:30px; }
+.policy h2 { font-size:18px; margin-bottom:5px; }
+.policy form { display:grid; grid-template-columns: repeat(5, minmax(92px,1fr)) auto; gap:10px; align-items:end; min-width:64%; }
+.policy label { font-size:12px; color:var(--muted); display:grid; gap:6px; }
+.policy input, .policy select { font-family:inherit; font-size:16px; height:40px; width:100%; min-width:0; border:1px solid #b6c6be; border-radius:7px; color:#182e28; padding:6px 8px; background:white; }
+.policy button { white-space:nowrap; }
+.netlog { margin:14px 3px; }
+.historylog { flex-wrap:wrap; }
+#desk { scroll-margin-top:5px; border-top:1px solid var(--rule); margin-top:26px; }
+@media (max-width: 1080px) {
+ .policy { display:block; }
+ .policy form { margin-top:15px; }
+ .agent { padding:16px; }
+ .agents { padding:0 16px; gap:14px; }
+ .agent + .agent::before { width:14px; }
+}
+@media (max-width: 760px) {
+ #network .intro, .networkstate, .agents, .netlog { flex-direction:column; align-items:stretch; gap:10px; }
+ #network .jump { align-self:start; }
+ .netbanner { padding:18px; gap:8px; }
+ .netbanner small,.netbanner span { font-size:12px; }
+ .netbanner h2 { font-size:24px; }
+ .netbanner strong { font-size:31px; }
+ .netbanner > div + div { min-width:76px; }
+ .agent { display:grid; grid-template-columns:1fr auto; gap:2px 9px; align-items:center; }
+ .agent strong { grid-column:2; grid-row:1/3; font-size:28px; margin:0; }
+ .agent + .agent::before { width:2px; height:10px; left:50%; top:-10px; }
+ .business { font-size:16px; gap:6px; }
+ .agent span:last-of-type { padding:4px 0; grid-column:1/-1; }
+ .vote { grid-column:1/-1; min-height:26px; }
+ .networkstate { padding:15px 18px; gap:4px; }
+ .policy form { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .policy button { grid-column:1/-1; }
+ .netlog { gap:3px; }
+}
+
+.compare { display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:#e3eee6; border-radius:12px; padding:14px 18px; margin-top:14px; font-size:14px; color:var(--forest); }
+.compare b { margin-right:8px; }
+.compare button { margin-left:auto; text-decoration:underline; text-underline-offset:3px; }
+@media (max-width: 1080px) { .policy form { min-width:0; } }

@@ -1,3 +1,4 @@
+import './network';
 import { money } from '../shared/domain';
 import {
   Order,

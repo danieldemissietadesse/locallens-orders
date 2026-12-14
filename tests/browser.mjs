@@ -41,3 +41,31 @@ await checkBrowser(async ({ page, click, expectText, snapshot }) => {
   await expectText('Credit declined');
   await expectText('$250');
 });
+
+await checkBrowser(async ({ page, click, expectText, snapshot }) => {
+  await expectText('Business network');
+  await expectText('$75');
+  await click('Approve as Willow Hall');
+  await page.reload();
+  await expectText('In review · 1/3 approved');
+  await click('Veto as Field Café');
+  await expectText('Vetoed · 1/3 approved');
+  assert.equal(await page.locator('[data-owner]').count(), 0);
+  await page.getByLabel('Flasks available').fill('8');
+  await click('Revise terms');
+  await expectText('Blocked · 0/3 approved');
+  await snapshot('capacity');
+  await page.getByLabel('Flasks available').fill('10');
+  await page.getByLabel('Coffee ready').selectOption('late');
+  await click('Revise terms');
+  await expectText('The café misses the 08:00 bakery handoff.');
+  await click('Propose direct delivery →');
+  await expectText('$50');
+  for (const name of ['Willow Hall', 'Orchard Bakery', 'Field Café']) await click('Approve as ' + name);
+  await page.reload();
+  await expectText('Agreed · 3/3 approved');
+  await snapshot('agreed');
+  await click('Reset');
+  await page.reload();
+  await expectText('In review · 0/3 approved');
+});

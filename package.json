@@ -1,7 +1,7 @@
 {
   "name": "locallens-orders",
   "version": "1.0.0",
-  "description": "Three businesses reconcile a delivery shortage with line-level credits and individual results",
+  "description": "Persistent business agents compare shared deliveries, outside options and owner decisions before order reconciliation",
   "private": true,
   "type": "module",
   "engines": {
